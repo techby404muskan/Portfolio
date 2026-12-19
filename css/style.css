@@ -55,6 +55,10 @@ h3{font-family:var(--serif);font-size:1.4rem}
   font-size:clamp(2.8rem,6.2vw,5.4rem);line-height:1.02}
 .pill{display:inline-block;border:1.5px solid #fff;border-radius:99px;padding:6px 22px;margin-top:26px;
   font-family:var(--serif);font-style:italic;font-size:1.15rem}
+.resume-btn{display:inline-block;margin:26px 0 0 12px;background:#fff;color:var(--pink-dark);font-weight:600;
+  text-decoration:none;padding:8px 22px;border-radius:99px;box-shadow:3px 3px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.resume-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+
 .sign{position:absolute;right:34px;bottom:20px;font-family:var(--hand);font-size:2.2rem;transform:rotate(-6deg)}
 .cartoon{position:absolute;left:26%;bottom:0;height:50%;width:auto;z-index:3;pointer-events:none;
   filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 8px 12px rgba(0,0,0,.3))}
@@ -255,5 +259,4 @@ h3{font-family:var(--serif);font-size:1.4rem}
   html{scroll-behavior:auto}
   .hand{clip-path:none!important}
 }
-
 
