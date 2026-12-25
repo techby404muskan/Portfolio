@@ -68,3 +68,9 @@ if (twCard) {
   });
 }
 
+// ===== SKILL PILLS POP IN =====
+const tags = document.querySelector('.tags');
+tags.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i)); // number each pill
+new IntersectionObserver((entries, obs) => {
+  if (entries[0].isIntersecting) { tags.classList.add('show'); obs.disconnect(); }
+}, { threshold: .4 }).observe(tags);
