@@ -28,7 +28,15 @@ h3{font-family:var(--serif);font-size:1.4rem}
 #skills.slide,#projects.slide,#experience.slide,#education.slide{
   min-height:var(--page-h);display:flex;flex-direction:column;justify-content:center;
   padding:80px max(6vw,calc((100% - 1400px)/2))}
-
+  
+#skills.slide{
+  color:var(--ink);
+  background:
+    linear-gradient(rgba(255,214,228,.62), rgba(255,214,228,.62)),
+    url("../images/me_0.jpeg") center 25% / cover no-repeat;
+}
+#skills .hand{color:var(--pink-dark)}
+.tags li{box-shadow:0 3px 8px #0002}
 /* ===== REUSABLE PIECES ===== */
 .label{display:inline-block;background:var(--ink);color:#fff;font-weight:600;padding:2px 12px;margin-bottom:12px}
 .label+.label{margin-left:6px}
