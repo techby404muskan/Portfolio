@@ -28,7 +28,6 @@ h3{font-family:var(--serif);font-size:1.4rem}
 #skills.slide,#projects.slide,#experience.slide,#education.slide{
   min-height:var(--page-h);display:flex;flex-direction:column;justify-content:center;
   padding:80px max(6vw,calc((100% - 1400px)/2))}
-  
 #skills.slide{
   color:var(--ink);
   background:
