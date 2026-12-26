@@ -16,7 +16,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
 .slide{position:relative;width:100%;padding:56px 5vw 48px 9vw;overflow:hidden}
 .slide+.slide{border-top:1px solid #0002}
 .pink{background:#b6226c;color:var(--white)}
-#projects.slide{background:#22a5b6}
+#projects.slide{
+  background:
+    linear-gradient(rgba(8,12,20,.78), rgba(8,12,20,.78)),
+    url("../images/bg.png") center / cover no-repeat;
+}
+#projects h2{text-shadow:0 2px 12px #000a}
+#projects .quote{background:#0006}
 .white{background:var(--paper)}
 h1,h2{font-family:var(--serif);font-weight:300;text-transform:uppercase;letter-spacing:.02em;line-height:1}
 h1{border-bottom:2px solid #fff;padding-bottom:6px;display:inline-block}
