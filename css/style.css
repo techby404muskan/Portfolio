@@ -145,6 +145,7 @@ h3{font-family:var(--serif);font-size:1.4rem}
 .polaroid:hover{transform:rotate(0) translateY(-6px)}
 .polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:80px;height:24px;background:#e9d7a888;transform:translateX(-50%) rotate(-3deg)}
 .ph{height:150px;background:#ddd;display:grid;place-items:center;color:#777;margin-bottom:10px;font-size:.85rem}
+.ph-img{display:block;width:100%;height:150px;object-fit:cover;object-position:top;margin-bottom:10px}
 .polaroid p{font-size:.88rem;margin:6px 0}
 .polaroid small{color:var(--pink-dark);font-weight:600}
 .btns{display:flex;gap:10px;margin-top:12px}
