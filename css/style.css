@@ -202,7 +202,7 @@ h3{font-family:var(--serif);font-size:1.4rem}
 
 /* ===== NAVBAR ===== */
 .nav{position:fixed;top:0;left:0;right:0;z-index:60;height:64px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 5vw;background:#0e0e12;color:#fff;box-shadow:0 4px 18px #0005}
+  padding:0 5vw;background:#000100;color:#fff;box-shadow:0 4px 18px #0005}
 .nav-brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:600;font-size:1.05rem}
 .nav-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 0;background:var(--pink);flex:none}
 .menu{display:flex;gap:4px}
