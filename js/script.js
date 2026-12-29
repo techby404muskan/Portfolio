@@ -74,3 +74,27 @@ tags.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i)); 
 new IntersectionObserver((entries, obs) => {
   if (entries[0].isIntersecting) { tags.classList.add('show'); obs.disconnect(); }
 }, { threshold: .4 }).observe(tags);
+
+// ===== CERTIFICATES SLIDER =====
+const certTrack = document.getElementById('certTrack');
+if (certTrack) {
+  const carousel = certTrack.parentElement;
+  certTrack.querySelectorAll('.cert').forEach((c, i) => c.style.setProperty('--i', i));
+
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) { carousel.classList.add('show'); obs.disconnect(); }
+  }, { threshold: .3 }).observe(carousel);
+
+  const step = () => certTrack.querySelector('.cert').offsetWidth + 28;
+  const go = dir => {
+    const atEnd = certTrack.scrollLeft + certTrack.clientWidth >= certTrack.scrollWidth - 4;
+    if (dir > 0 && atEnd) certTrack.scrollTo({ left: 0 });
+    else certTrack.scrollBy({ left: dir * step() });
+  };
+  carousel.querySelector('.prev').addEventListener('click', () => go(-1));
+  carousel.querySelector('.next').addEventListener('click', () => go(1));
+
+  let timer = setInterval(() => go(1), 3000);
+  carousel.addEventListener('mouseenter', () => clearInterval(timer));
+  carousel.addEventListener('mouseleave', () => { timer = setInterval(() => go(1), 3000); });
+}
