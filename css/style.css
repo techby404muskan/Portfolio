@@ -50,18 +50,40 @@ h3{font-family:var(--serif);font-size:1.4rem}
   padding:80px max(6vw,calc((100% - 1400px)/2))}
 #certificates .label{align-self:flex-start}
 .cert-intro{font-family:var(--serif);font-size:1.3rem;margin:6px 0 30px}
-.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px}
 .cert{position:relative;background:#fff;color:var(--ink);padding:14px 14px 18px;box-shadow:0 8px 18px #0004;transition:transform .25s}
 .cert:nth-child(odd){transform:rotate(-1.5deg)}
 .cert:nth-child(even){transform:rotate(1.5deg)}
 .cert:hover{transform:rotate(0) translateY(-6px)}
 .cert::before{content:"";position:absolute;top:-12px;left:50%;width:80px;height:24px;background:#e9d7a888;transform:translateX(-50%) rotate(-3deg)}
-.cert-ph,.cert-img{display:block;width:100%;height:150px;margin-bottom:10px}
+.cert-ph,.cert-img{display:block;width:100%;height:140px;margin-bottom:10px}
 .cert-ph{display:grid;place-items:center;background:#ddd;color:#777;font-size:.85rem}
-.cert-img{object-fit:cover;object-position:top}
+.cert-img{object-fit:contain;background:#f3f3f3}
+.cert h3{font-size:1.15rem}
 .cert p{font-size:.88rem;margin:4px 0 0;color:var(--pink-dark);font-weight:600}
 .cert-link{display:inline-block;margin-top:12px;background:var(--ink);color:#fff;text-decoration:none;padding:4px 14px;font-size:.85rem}
 .cert-link:hover{background:var(--pink)}
+
+/* certificates slider */
+.cert-carousel{position:relative}
+.cert-grid{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  padding:24px 6px 30px;scrollbar-width:none}
+.cert-grid::-webkit-scrollbar{display:none}
+.cert{flex:0 0 clamp(210px,22vw,260px);scroll-snap-align:start}
+.cert-ph,.cert-img{height:110px}
+.cert h3{font-size:1.05rem}
+
+/* cards slide in when the section appears */
+.cert{opacity:0;translate:60px 0;
+  transition:opacity .6s calc(var(--i,0) * 90ms), translate .6s calc(var(--i,0) * 90ms), transform .25s}
+.cert-carousel.show .cert{opacity:1;translate:0 0}
+
+/* arrow buttons */
+.cert-btn{position:absolute;top:50%;translate:0 -50%;z-index:3;width:42px;height:42px;border:0;border-radius:50%;
+  background:#111;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;transition:background .2s}
+.cert-btn:hover{background:var(--pink)}
+.cert-btn.prev{left:-16px}
+.cert-btn.next{right:-16px}
+@media(max-width:800px){.cert-btn{display:none}.cert{flex-basis:70%}}
 
 #skills.slide{
   color:var(--ink);
@@ -302,4 +324,3 @@ h3{font-family:var(--serif);font-size:1.4rem}
   html{scroll-behavior:auto}
   .hand{clip-path:none!important}
 }
-
