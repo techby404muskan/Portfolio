@@ -15,7 +15,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
 /* ===== SECTIONS ===== */
 .slide{position:relative;width:100%;padding:56px 5vw 48px 9vw;overflow:hidden}
 .slide+.slide{border-top:1px solid #0002}
-.pink{background:#df68a3;color:var(--white)}
+.pink{background:#930031;color:var(--white)}
 #projects.slide{
   background:
     linear-gradient(rgba(211, 149, 214, 0.78), rgba(65, 6, 51, 0.78)),
@@ -35,6 +35,34 @@ h3{font-family:var(--serif);font-size:1.4rem}
 #skills.slide,#projects.slide,#experience.slide,#education.slide{
   min-height:var(--page-h);display:flex;flex-direction:column;justify-content:center;
   padding:80px max(6vw,calc((100% - 1400px)/2))}
+
+/* Education cards: bigger, with room for text */
+#education .edu{gap:40px}
+#education .clip{padding:34px 30px;min-height:280px}
+#education .clip h3{font-size:1.9rem;margin-bottom:8px}
+#education .clip p{font-size:1.05rem}
+#education .clip-text{line-height:1.7;margin:14px 0}
+#education .clip small{font-size:.95rem}
+
+/* ===== CERTIFICATES ===== */
+#certificates.slide{background:#FFA500}
+#certificates.slide{min-height:var(--page-h);display:flex;flex-direction:column;justify-content:center;
+  padding:80px max(6vw,calc((100% - 1400px)/2))}
+#certificates .label{align-self:flex-start}
+.cert-intro{font-family:var(--serif);font-size:1.3rem;margin:6px 0 30px}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px}
+.cert{position:relative;background:#fff;color:var(--ink);padding:14px 14px 18px;box-shadow:0 8px 18px #0004;transition:transform .25s}
+.cert:nth-child(odd){transform:rotate(-1.5deg)}
+.cert:nth-child(even){transform:rotate(1.5deg)}
+.cert:hover{transform:rotate(0) translateY(-6px)}
+.cert::before{content:"";position:absolute;top:-12px;left:50%;width:80px;height:24px;background:#e9d7a888;transform:translateX(-50%) rotate(-3deg)}
+.cert-ph,.cert-img{display:block;width:100%;height:150px;margin-bottom:10px}
+.cert-ph{display:grid;place-items:center;background:#ddd;color:#777;font-size:.85rem}
+.cert-img{object-fit:cover;object-position:top}
+.cert p{font-size:.88rem;margin:4px 0 0;color:var(--pink-dark);font-weight:600}
+.cert-link{display:inline-block;margin-top:12px;background:var(--ink);color:#fff;text-decoration:none;padding:4px 14px;font-size:.85rem}
+.cert-link:hover{background:var(--pink)}
+
 #skills.slide{
   color:var(--ink);
   background:
