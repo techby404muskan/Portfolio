@@ -146,32 +146,23 @@
 <section class="slide pink" id="certificates">
   <span class="label">proof of learning</span>
   <h2>CERTIFICATES</h2>
-  <p class="cert-intro">Courses and programs I've completed.</p>
-  <div class="cert-carousel">
-  <button class="cert-btn prev" aria-label="Previous certificates">&#8249;</button>
-  <button class="cert-btn next" aria-label="Next certificates">&#8250;</button>
-  <div class="cert-grid" id="certTrack">
-    <article class="cert">
-      <a href="images/cert_programming.png" target="_blank" rel="noopener"><img class="cert-img" src="images/cert_programming.png" alt="Programming certificate"></a>
-      <p>Issued by · Month Year</p>
-      <a class="cert-link" href="images/cert_programming.png" target="_blank" rel="noopener">View certificate</a>
-    </article>
-    <article class="cert">
-      <div class="cert-ph">add certificate image</div>
-      <h3>Certificate name</h3>
-      <p>Issued by · Month Year</p>
-      <a class="cert-link" href="#" target="_blank" rel="noopener">View certificate</a>
-    </article>
-    <article class="cert">
-      <div class="cert-ph">add certificate image</div>
-      <h3>Certificate name</h3>
-      <p>Issued by · Month Year</p>
-      <a class="cert-link" href="#" target="_blank" rel="noopener">View certificate</a>
-    </article>
-      </div>
+  <p class="cert-intro">Click the middle certificate to open it. Use the arrows, dots or the ← → keys.</p>
 
+  <div class="sb" id="sb-wrap" tabindex="0" aria-label="Certificates carousel">
+    <span class="sb-note">click the middle one!</span>
+    <button class="sb-btn sb-prev" aria-label="Previous certificate">&#8249;</button>
+    <div class="sb-stage" id="sbStage"></div>
+    <button class="sb-btn sb-next" aria-label="Next certificate">&#8250;</button>
   </div>
-  
+  <div class="sb-info">
+    <code class="sb-count" id="sbCount"></code>
+    <div class="sb-dots" id="sbDots"></div>
+  </div>
+
+  <div class="sb-lightbox" id="sbLightbox" role="dialog" aria-label="Certificate">
+    <button class="sb-lb-close" aria-label="Close">&#10005;</button>
+    <figure class="sb-lb-card"><img alt=""><figcaption class="sb-lb-cap"></figcaption></figure>
+  </div>
 </section>
 
 <!-- CONTACT -->
