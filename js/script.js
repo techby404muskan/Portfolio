@@ -98,3 +98,132 @@ if (certTrack) {
   carousel.addEventListener('mouseenter', () => clearInterval(timer));
   carousel.addEventListener('mouseleave', () => { timer = setInterval(() => go(1), 3000); });
 }
+
+// ===== CERTIFICATES: scrapbook carousel =====
+const sbCerts = [
+  { title: "Programming Certificate", issuer: "Issued by", date: "Month Year", img: "cert_programming.png" },
+  { title: "Certificate 2", issuer: "Issued by", date: "Month Year", img: "" },
+  { title: "Certificate 3", issuer: "Issued by", date: "Month Year", img: "" },
+  { title: "Certificate 4", issuer: "Issued by", date: "Month Year", img: "" },
+  { title: "Certificate 5", issuer: "Issued by", date: "Month Year", img: "" }
+];
+
+const sb = document.getElementById('sb');
+if (sb) {
+  const stage = document.getElementById('sbStage');
+  const dots = document.getElementById('sbDots');
+  const count = document.getElementById('sbCount');
+  const box = document.getElementById('sbLightbox');
+  const n = sbCerts.length;
+  let cur = 0, timer = null, inView = false, swiped = false, startX = null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1) build the cards and dots from the list
+  stage.innerHTML = sbCerts.map((c, i) => `
+    <article class="sb-card" data-i="${i}">
+      ${c.img ? `<img class="sb-img" src="images/${c.img}" alt="${c.title}">` : `<div class="sb-ph">add certificate image</div>`}
+      <h3 class="sb-title">${c.title}</h3>
+      <p class="sb-meta">${c.issuer} · ${c.date}</p>
+    </article>`).join('');
+  dots.innerHTML = sbCerts.map((c, i) => `<button class="sb-dot" data-i="${i}" aria-label="Show ${c.title}"></button>`).join('');
+  const cards = [...stage.children];
+  const dotEls = [...dots.children];
+
+  // 2) give every card its distance (o) from the middle one
+  function render() {
+    cards.forEach((card, i) => {
+      let o = i - cur;
+      if (o > n / 2) o -= n;
+      if (o < -n / 2) o += n;
+      const before = Number(card.dataset.o ?? o);
+      card.classList.toggle('sb-jump', Math.abs(o - before) > 2);
+      card.dataset.o = o;
+      card.style.setProperty('--o', o);
+      card.style.setProperty('--a', Math.abs(o));
+      card.classList.toggle('on', o === 0);
+      card.classList.toggle('sb-hide', Math.abs(o) > 2);
+    });
+    dotEls.forEach((d, i) => d.classList.toggle('on', i === cur));
+    count.textContent = `sbCerts[${cur}]  // ${cur + 1} of ${n}`;
+  }
+  const show = i => { cur = i; render(); };
+  const go = d => show((cur + d + n) % n);
+
+  // 3) clicks: buttons, dots, cards
+  sb.querySelector('.sb-prev').addEventListener('click', () => go(-1));
+  sb.querySelector('.sb-next').addEventListener('click', () => go(1));
+  dots.addEventListener('click', e => {
+    const d = e.target.closest('.sb-dot');
+    if (d) show(Number(d.dataset.i));
+  });
+  stage.addEventListener('click', e => {
+    if (swiped) return;
+    const card = e.target.closest('.sb-card');
+    if (!card || card.classList.contains('sb-hide')) return;
+    const i = Number(card.dataset.i);
+    if (i === cur) openBox(i); else show(i);
+  });
+
+  // 4) swipe on phones
+  stage.addEventListener('pointerdown', e => { startX = e.clientX; });
+  stage.addEventListener('pointerup', e => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 50) {
+      go(dx < 0 ? 1 : -1);
+      swiped = true;
+      setTimeout(() => { swiped = false; }, 60);
+    }
+  });
+
+  // 5) lightbox (big view)
+  const lbImg = box.querySelector('img');
+  const lbCap = box.querySelector('.sb-lb-cap');
+  function openBox(i) {
+    const c = sbCerts[i];
+    if (!c.img) return;
+    lbImg.src = 'images/' + c.img;
+    lbImg.alt = c.title;
+    lbCap.innerHTML = `${c.title}<small>${c.issuer} · ${c.date}</small>`;
+    box.classList.add('open');
+    stop();
+  }
+  function closeBox() { box.classList.remove('open'); start(); }
+  box.addEventListener('click', e => {
+    if (e.target === box || e.target.closest('.sb-lb-close')) closeBox();
+  });
+
+  // 6) auto-play every 4 seconds
+  function start() {
+    if (reduce || timer || box.classList.contains('open')) return;
+    timer = setInterval(() => { if (inView) go(1); }, 4000);
+  }
+  function stop() { clearInterval(timer); timer = null; }
+  sb.addEventListener('mouseenter', stop);
+  sb.addEventListener('mouseleave', start);
+
+  // 7) keyboard
+  document.addEventListener('keydown', e => {
+    if (box.classList.contains('open')) {
+      if (e.key === 'Escape') closeBox();
+      return;
+    }
+    if (!inView) return;
+    if (e.key === 'ArrowRight') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'Enter' && document.activeElement === sb) openBox(cur);
+  });
+
+  // 8) cards fly in when the section appears
+  new IntersectionObserver(entries => {
+    inView = entries[0].isIntersecting;
+    if (inView && !stage.classList.contains('in')) {
+      stage.classList.add('in');
+      setTimeout(() => stage.classList.add('ready'), 1500);
+    }
+  }, { threshold: .35 }).observe(sb);
+
+  render();
+  start();
+}
