@@ -102,10 +102,10 @@ if (certTrack) {
 // ===== CERTIFICATES: scrapbook carousel =====
 const sbCerts = [
   { title: "Programming Certificate", issuer: "Issued by", date: "Month Year", img: "cert_programming.png" },
-  { title: "Certificate 2", issuer: "Issued by", date: "Month Year", img: "" },
-  { title: "Certificate 3", issuer: "Issued by", date: "Month Year", img: "" },
-  { title: "Certificate 4", issuer: "Issued by", date: "Month Year", img: "" },
-  { title: "Certificate 5", issuer: "Issued by", date: "Month Year", img: "" }
+  { title: "Certificate 2", issuer: "Issued by", date: "Month Year", img: "casestudy_cer.png" },
+  { title: "Certificate 3", issuer: "Issued by", date: "Month Year", img: "adventure_camp_cert.png" },
+  { title: "Certificate 4", issuer: "Issued by", date: "Month Year", img: "maths_cert.jpeg" },
+  { title: "Certificate 5", issuer: "Issued by", date: "Month Year", img: "efset_test_cert.png" }
 ];
 
 const sb = document.getElementById('sb');
