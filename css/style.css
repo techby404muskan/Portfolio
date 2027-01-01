@@ -45,7 +45,21 @@ h3{font-family:var(--serif);font-size:1.4rem}
 #education .clip small{font-size:.95rem}
 
 /* ===== CERTIFICATES: scrapbook carousel ===== */
-#certificates.slide{background:#FFA500}
+#certificates.slide{
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 8% 12%, #f9b4cb 0, transparent 45%),
+    radial-gradient(ellipse at 92% 14%, #bfe0c4 0, transparent 42%),
+    radial-gradient(ellipse at 70% 55%, #b9dcef 0, transparent 40%),
+    radial-gradient(ellipse at 14% 88%, #fbe29a 0, transparent 42%),
+    radial-gradient(ellipse at 90% 92%, #f9b4cb 0, transparent 40%),
+    #fdf3f0;
+}
+#certificates h2{border-bottom-color:var(--ink)}
+.sb-note{color:var(--pink-dark)}
+.sb-dot{border-color:var(--ink)}
+.sb-dot.on{background:var(--ink)}
+
 #certificates.slide{min-height:var(--page-h);display:flex;flex-direction:column;justify-content:center;
   padding:80px max(6vw,calc((100% - 1400px)/2))}
 #certificates .label{align-self:flex-start}
