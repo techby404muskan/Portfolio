@@ -16,10 +16,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
 .slide{position:relative;width:100%;padding:56px 5vw 48px 9vw;overflow:hidden}
 .slide+.slide{border-top:1px solid #0002}
 .pink{background:#930031;color:var(--white)}
+
 #projects.slide{
-  background:
-    linear-gradient(rgba(211, 149, 214, 0.78), rgba(65, 6, 51, 0.78)),
-    url("../images/bg.png") center / cover no-repeat;
+  background:linear-gradient(rgba(211, 149, 214, 0.78), rgba(65, 6, 51, 0.78));
 }
 #projects h2{text-shadow:0 2px 12px #000a}
 #projects .quote{background:#0006}
